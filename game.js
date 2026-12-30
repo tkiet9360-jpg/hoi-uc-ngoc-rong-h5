@@ -3,10 +3,11 @@ const $=id=>document.getElementById(id),canvas=$('scene'),ctx=canvas.getContext(
 const maps=['Làng Aru','Đồi hoa cỏ','Rừng nấm','Đảo Kamê','Núi khỉ đỏ'];
 const mapColors=[['#5a9cc1','#6d9b54'],['#79b7d4','#75a95c'],['#6d8eaa','#477c4e'],['#d5a66c','#b3a05b'],['#a65e45','#8b563d']];
 const rival=new Image();rival.src='assets/characters/rival.webp';
+const sprites=new Image();sprites.src='assets/hunr/hunr-sprites.webp';
 const defaults={level:1,hp:100,maxHp:100,ki:80,maxKi:80,exp:0,gold:0,power:1000,damage:12,quest:0,map:0,pos:230,enemy:680,ehp:50,alive:true,beans:3};
 let s={...defaults};try{s={...s,...JSON.parse(localStorage.getItem('hoiuc-save')||'{}')}}catch{}
 s.map=Math.max(0,Math.min(maps.length-1,Number(s.map)||0));
-let moving=0,lastEnemyHit=0,attackLock=false,toastTimer=0,attackUntil=0,dodgeUntil=0,dodgeReadyAt=0,skillShots=[],sparks=[];
+let moving=0,lastEnemyHit=0,attackLock=false,toastTimer=0,attackUntil=0,dodgeUntil=0,dodgeReadyAt=0,auraUntil=0,slashUntil=0,slashX=0,skillShots=[],sparks=[];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),now=()=>performance.now();
 function save(show=true){try{localStorage.setItem('hoiuc-save',JSON.stringify(s));if(show)toast('Đã lưu tiến trình!')}catch(e){toast('Không thể lưu bộ nhớ thiết bị')}}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1400)}
@@ -29,9 +30,8 @@ function fighter(px,hero,t){
  ctx.translate(0,bob);ctx.fillStyle='#263b2c88';ctx.beginPath();ctx.ellipse(0,2,32,8,0,0,7);ctx.fill();
  const leg=Math.sin(t/100)*4,attacking=hero&&now()<attackUntil;
  rect(-17,-52+leg,13,45,'#26364e');rect(5,-52-leg,13,45,'#26364e');rect(-22,-10+leg,21,9,'#eee1c6');rect(3,-10-leg,23,9,'#eee1c6');
- rect(-23,-108,46,57,hero?'#df873c':'#69a94f');rect(-17,-146,34,38,'#f2c59b');rect(-22,-151,44,12,hero?'#1b2438':'#42683a');
- rect(-15,-163,12,17,hero?'#294b83':'#4b8d4e');rect(0,-168,12,22,hero?'#294b83':'#4b8d4e');
- rect(-8,-130,5,4,'#18202b');rect(7,-130,5,4,'#18202b');
+ rect(-23,-108,46,57,hero?'#df873c':'#69a94f');
+ if(sprites.complete&&sprites.naturalWidth){if(hero)ctx.drawImage(sprites,2,70,48,40,-29,-160,58,48);else ctx.drawImage(sprites,54,68,58,50,-29,-160,58,50)}else{rect(-17,-146,34,38,'#f2c59b');rect(-22,-151,44,12,hero?'#1b2438':'#42683a');rect(-8,-130,5,4,'#18202b');rect(7,-130,5,4,'#18202b')}
  if(hero){ctx.fillStyle='#f8d36b';ctx.font='bold 18px sans-serif';ctx.fillText('★',-6,-178);if(attacking){ctx.strokeStyle='#ffe39a';ctx.lineWidth=7;ctx.beginPath();ctx.arc(32,-95,35,-.9,.8);ctx.stroke()}}
  if(dodging){ctx.globalAlpha=.35;ctx.fillStyle='#7cecff';ctx.beginPath();ctx.ellipse(0,-85,38,70,0,0,Math.PI*2);ctx.fill()}
  ctx.restore();
@@ -45,9 +45,11 @@ function draw(t=0){
  for(let i=0;i<7;i++){const x=i*170-40;ctx.fillStyle=['#416b72','#4f816d','#426e69'][i%3];ctx.beginPath();ctx.ellipse(x,315,185,90,0,Math.PI,0);ctx.fill()}
  rect(0,370,960,150,ground);ctx.fillStyle='#c8b47a';ctx.beginPath();ctx.moveTo(0,455);ctx.quadraticCurveTo(480,385,960,455);ctx.lineTo(960,520);ctx.lineTo(0,520);ctx.fill();
  for(let i=0;i<8;i++){const a=i*145+20;rect(a,270,15,120,'#64472d');ctx.fillStyle=['#34734d','#498c55','#286744'][i%3];ctx.beginPath();ctx.arc(a+8,255,52,0,7);ctx.fill()}
+ if(now()<auraUntil&&sprites.complete&&sprites.naturalWidth){const af=Math.floor(t/90)%4;ctx.globalAlpha=.72;ctx.drawImage(sprites,af*64,0,64,64,s.pos-48,250,96,128);ctx.globalAlpha=1}
  if(s.alive){drawRival(s.enemy,t);rect(s.enemy-42,290,84,8,'#18202b');rect(s.enemy-41,291,82*clamp(s.ehp/(50+s.level*10),0,1),6,'#e74d47');ctx.fillStyle='white';ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.fillText(['Saibamen','Yamcha','Nấm độc','Rùa biển','Khỉ đỏ'][s.map],s.enemy,278)}
- skillShots=skillShots.filter(p=>p.life>0);for(const p of skillShots){p.x+=p.vx;p.life-=1;ctx.fillStyle='#7deaff';ctx.shadowColor='#7deaff';ctx.shadowBlur=18;ctx.beginPath();ctx.ellipse(p.x,p.y,22,9,0,0,7);ctx.fill();ctx.shadowBlur=0}
+ skillShots=skillShots.filter(p=>p.life>0);for(const p of skillShots){p.x+=p.vx;p.life-=1;if(sprites.complete&&sprites.naturalWidth)ctx.drawImage(sprites,116,76,34,34,p.x-20,p.y-18,40,36);else{ctx.fillStyle='#7deaff';ctx.shadowColor='#7deaff';ctx.shadowBlur=18;ctx.beginPath();ctx.ellipse(p.x,p.y,22,9,0,0,7);ctx.fill();ctx.shadowBlur=0}}
  sparks=sparks.filter(p=>p.life>0);for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.life--;ctx.fillStyle=p.color;ctx.globalAlpha=p.life/18;ctx.fillRect(p.x,p.y,5,5);ctx.globalAlpha=1}
+ if(now()<slashUntil&&sprites.complete&&sprites.naturalWidth)ctx.drawImage(sprites,154,70,34,42,slashX-48,268,70,86);
  fighter(s.pos,true,t);requestAnimationFrame(draw);
 }
 function move(d){if(now()<dodgeUntil)return;s.pos=clamp(s.pos+d,55,900)}
@@ -58,7 +60,7 @@ function attack(skill){
  if(skill&&s.ki<15){toast('Không đủ KI');return}
  attackLock=true;setTimeout(()=>attackLock=false,260);attackUntil=now()+260;
  const damage=Math.round(s.damage*(skill?2.2:1));
- if(skill){s.ki-=15;skillShots.push({x:s.pos+30,y:265,vx:18,life:25});toast('✦ Kỹ năng KI!')}else addSparks(s.enemy-35,300,'#ffe6a0');
+ if(skill){s.ki-=15;skillShots.push({x:s.pos+30,y:265,vx:18,life:25});auraUntil=now()+850;toast('✦ Kỹ năng KI!')}else{slashUntil=now()+230;slashX=s.enemy;addSparks(s.enemy-35,300,'#ffe6a0')}
  s.ehp-=damage;
  if(s.ehp<=0){
   s.alive=false;s.gold+=120;s.exp+=35;s.quest=Math.min(3,s.quest+1);s.beans++;toast(s.quest>=3?'Hoàn thành nhiệm vụ! +120 vàng':'Hạ đối thủ! +120 vàng');
