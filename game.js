@@ -14,7 +14,7 @@ function update(){
  bar('hp',s.hp,s.maxHp);bar('ki',s.ki,s.maxKi);bar('exp',s.exp,100*s.level);
  $('hpText').textContent=s.hp+'/'+s.maxHp;$('kiText').textContent=s.ki+'/'+s.maxKi;$('expText').textContent=s.exp+'/'+100*s.level;
  $('level').textContent='Trái Đất • Cấp '+s.level;$('gold').textContent=s.gold;$('power').textContent=s.power.toLocaleString('vi-VN');
- $('damage').textContent=s.damage;$('quest').textContent=s.quest+'/3';$('mapname').textContent=maps[s.map];$('inventory').textContent='🧪 Đậu thần × '+s.beans;
+ $('damage').textContent=s.damage;$('quest').textContent=s.quest+'/3';$('mapname').textContent=maps[s.map];$('inventory').textContent='🧪 Đậu thần × '+s.beans;$('questText').textContent=s.quest>=3?'Nhiệm vụ hoàn thành! Phần thưởng đã nhận.':'Nhiệm vụ: Hạ '+(3-s.quest)+' đối thủ nữa để hoàn thành.';$('useBean').disabled=s.beans<=0|| (s.hp>=s.maxHp&&s.ki>=s.maxKi);
  $('maplist').innerHTML=maps.map((m,i)=>'<button data-map="'+i+'">'+(i===s.map?'📍 ':'🗺️ ')+m+'</button>').join('');
  $('maplist').querySelectorAll('button').forEach(b=>b.onclick=()=>{s.map=+b.dataset.map;s.pos=230;spawn();update();toast('Đã đến '+maps[s.map])});
 }
@@ -49,7 +49,7 @@ function attack(skill){
  attackLock=true;setTimeout(()=>attackLock=false,260);
  if(skill){s.ki-=15;toast('✦ Kỹ năng KI!')}s.ehp-=Math.round(s.damage*(skill?2.2:1));
  if(s.ehp<=0){
-  s.alive=false;s.gold+=120;s.exp+=35;s.quest=Math.min(3,s.quest+1);s.beans++;toast('Hạ đối thủ! +120 vàng');
+  s.alive=false;s.gold+=120;s.exp+=35;s.quest=Math.min(3,s.quest+1);s.beans++;toast(s.quest>=3?'Hoàn thành nhiệm vụ! +120 vàng':'Hạ đối thủ! +120 vàng');
   if(s.exp>=100*s.level){s.exp-=100*s.level;s.level++;s.maxHp+=20;s.maxKi+=10;s.hp=s.maxHp;s.ki=s.maxKi;s.damage+=3;s.power+=500;toast('LÊN CẤP '+s.level+'!')}
   save(false);setTimeout(()=>{spawn();update()},1300);
  }else{lastEnemyHit=Date.now()+550}
@@ -64,7 +64,7 @@ function enemyTurn(){
 }
 $('left').onpointerdown=e=>{e.preventDefault();moving=-1};$('right').onpointerdown=e=>{e.preventDefault();moving=1};
 ['left','right'].forEach(id=>['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(ev=>$(id).addEventListener(ev,()=>moving=0)));
-$('attack').onclick=()=>attack(false);$('skill').onclick=()=>attack(true);$('save').onclick=()=>save();
+$('attack').onclick=()=>attack(false);$('skill').onclick=()=>attack(true);$('save').onclick=()=>save();$('useBean').onclick=()=>{if(s.beans<=0){toast('Hết đậu thần!');return}if(s.hp>=s.maxHp&&s.ki>=s.maxKi){toast('HP và KI đã đầy');return}s.beans--;s.hp=Math.min(s.maxHp,s.hp+Math.ceil(s.maxHp*.45));s.ki=Math.min(s.maxKi,s.ki+Math.ceil(s.maxKi*.35));update();save(false);toast('Đã dùng đậu thần!')};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(z=>z.classList.toggle('active',z===b));['stats','bag','maps'].forEach(id=>$(id).hidden=id!==b.dataset.tab)});
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')moving=-1;if(e.key==='ArrowRight'||e.key==='d')moving=1;if(e.key===' '){e.preventDefault();attack(false)}if(e.key==='k')attack(true)});
 addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))moving=0});
