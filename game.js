@@ -89,7 +89,7 @@ function enemyTurn(){
  else if(Date.now()-lastEnemyHit>1350){lastEnemyHit=Date.now();if(now()<dodgeUntil){toast('Né đòn thành công!')}else{s.hp=Math.max(0,s.hp-Math.max(3,Math.round(s.level*1.6)));addSparks(s.pos,300,'#ff806b');toast('Quái phản công!');if(s.hp<=0){s.hp=Math.ceil(s.maxHp*.65);s.pos=230;s.enemy=680;toast('Bạn đã hồi sinh tại điểm an toàn')}}}
  update();
 }
-['left','right'].forEach((id,index)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();moving=index?-1:1;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>moving=0))});
+['left','right'].forEach((id,index)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();moving=index?1:-1;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>moving=0))});
 $('attack').onclick=()=>attack(false);$('skill').onclick=()=>attack(true);$('dodge').onclick=dodge;$('save').onclick=()=>save();
 $('useBean').onclick=()=>{if(s.beans<=0){toast('Hết đậu thần!');return}if(s.hp>=s.maxHp&&s.ki>=s.maxKi){toast('HP và KI đã đầy');return}s.beans--;s.hp=Math.min(s.maxHp,s.hp+Math.ceil(s.maxHp*.45));s.ki=Math.min(s.maxKi,s.ki+Math.ceil(s.maxKi*.35));update();save(false);toast('Đã dùng đậu thần!')};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(z=>z.classList.toggle('active',z===b));['stats','bag','maps'].forEach(id=>$(id).hidden=id!==b.dataset.tab)});

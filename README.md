@@ -1,29 +1,31 @@
 # Hồi Ức Ngọc Rồng H5 — Safari Offline
 
-Bản H5 viết lại bằng HTML/CSS/JavaScript, lưu tiến trình trên thiết bị và cache PWA để chơi offline sau lần tải đầu tiên.
+Đây là bản H5 tái triển khai bằng HTML/CSS/JavaScript, hướng tới iPhone Safari và chơi offline sau lần tải đầu tiên. Đây chưa phải bản Unity PC được chuyển đổi nguyên trạng.
 
-## Chạy thử trên iPhone
-1. Mở GitHub Pages qua HTTPS bằng Safari.
-2. Đợi trang tải xong lần đầu và mở thử một lần để Service Worker cache tài nguyên.
-3. Chọn Chia sẻ → Thêm vào Màn hình chính.
-4. Mở lại từ biểu tượng đã thêm; kiểm tra offline sau khi cache hoàn tất.
+## Chạy trên iPhone
+1. Mở trang HTTPS bằng Safari và đợi tải xong.
+2. Chọn Chia sẻ → Thêm vào Màn hình chính.
+3. Mở lại khi online ít nhất một lần để Service Worker lưu các tệp.
+4. Sau đó có thể thử mở khi ngắt mạng. Tiến trình được lưu trên trình duyệt của thiết bị.
 
 ## Điều khiển
 - ◀ / ▶ hoặc phím mũi tên: di chuyển.
-- ĐÁNH hoặc phím Space: tấn công thường.
-- ✦ KI hoặc phím K: kỹ năng tiêu hao 15 KI.
-- NÉ hoặc phím Shift: lướt né, có thời gian bất tử ngắn và hồi chiêu.
+- ĐÁNH / Space: đánh thường; đánh liên tiếp tạo combo.
+- ✦ KI / K: kỹ năng tiêu hao KI.
+- NÉ / Shift: lướt né, có thời gian tránh sát thương và hồi chiêu.
 - LƯU GAME: lưu thủ công; tự lưu định kỳ.
 
-## Đã tích hợp
-- `assets/characters/rival.webp`: một sprite đối thủ được trích từ bộ Hunr2025.
-- Đối thủ di chuyển áp sát và phản công; có lướt né, thời gian bất tử, đòn KI dạng đạn, hiệu ứng va chạm, hồi sinh, KI tự hồi, EXP, lên cấp, vàng và phần thưởng.
-- Năm khu vực chọn được; tiến trình được lưu trong localStorage.
-- Túi đồ có thể dùng đậu thần để hồi 45% HP và 35% KI; nhiệm vụ hạ 3 đối thủ có theo dõi tiến độ.
-- Service Worker cache phiên bản `hoiuc-h5-v8` để cập nhật tài nguyên offline.
+## Đã triển khai trong H5
+- Nhân vật chính pixel-art được ghép từ tài nguyên đã đưa vào assets/hunr/hero-full.webp.
+- Có sprite phụ trợ trong assets/hunr/hunr-sprites.webp, sprite đối thủ assets/characters/rival.webp.
+- Năm khu vực có màu cảnh, núi, mây, cây và chi tiết nền khác nhau.
+- Đối thủ áp sát và phản công; thanh HP quái; đòn đánh, combo, chưởng KI, né, hiệu ứng va chạm.
+- HP/KI/EXP, lên cấp, vàng, đậu thần, hồi sinh, nhiệm vụ hạ đối thủ và lưu tiến trình localStorage.
+- Giao diện co giãn cho màn hình điện thoại; Service Worker cache phiên bản v8.
 
-## Giới hạn cần nói rõ
-Đây là bản H5 tái triển khai, không phải bản Unity PC chuyển đổi nguyên trạng. Hiện mới có một sprite đối thủ đã tích hợp; nhân vật chính và cảnh nền vẫn là hình dựng tạm. Chưa có đầy đủ bộ nhân vật, bản đồ, quái, hoạt ảnh, âm thanh và nhiệm vụ gốc. Save chỉ nằm trên trình duyệt/thiết bị hiện tại, chưa đọc được `save.mv.db` hoặc `server.jar`.
-
-## Công cụ trích xuất
-Công cụ UnityPy và hướng dẫn nằm trong `tools/UNITY-ASSET-PIPELINE.md`. Cần có file Unity gốc để chạy trích xuất hàng loạt; ZIP H5 không chứa dữ liệu Unity PC.
+## Giới hạn còn lại
+- Chưa có đầy đủ sprite sheet và hoạt ảnh chạy/đứng/đánh/chết của tất cả nhân vật và quái.
+- Bản đồ hiện là cảnh H5 tự dựng, chưa phải bản đồ gốc PC.
+- Chưa có toàn bộ hệ thống nhiệm vụ, NPC, hội thoại, trang bị, kỹ năng và âm thanh gốc.
+- Chưa thể nhập save PC save.mv.db hoặc chạy trực tiếp server.jar trong Safari.
+- Muốn tái tạo sát PC cần tiếp tục trích xuất và phân loại toàn bộ tài nguyên gốc cùng việc viết lại logic Unity sang JavaScript. ZIP tài nguyên ảnh riêng không thay thế được mã nguồn Unity.
