@@ -1,25 +1,27 @@
 # Hồi Ức Ngọc Rồng H5 — Safari Offline
 
-Bản H5 viết lại bằng HTML/CSS/JavaScript, có lưu tiến trình trên thiết bị và cache PWA để chơi offline sau lần tải đầu tiên.
+Bản H5 viết lại bằng HTML/CSS/JavaScript, lưu tiến trình trên thiết bị và cache PWA để chơi offline sau lần tải đầu tiên.
 
-## Chạy thử
-- Mở GitHub Pages qua HTTPS trên Safari.
-- Đợi trang tải xong lần đầu để Service Worker cache tài nguyên.
-- Chọn Chia sẻ → Thêm vào Màn hình chính.
-- Sau khi cache xong, có thể mở lại khi offline.
+## Chạy thử trên iPhone
+1. Mở GitHub Pages qua HTTPS bằng Safari.
+2. Đợi trang tải xong lần đầu và mở thử một lần để Service Worker cache tài nguyên.
+3. Chọn Chia sẻ → Thêm vào Màn hình chính.
+4. Mở lại từ biểu tượng đã thêm; kiểm tra offline sau khi cache hoàn tất.
 
 ## Điều khiển
-- ◀ / ▶: di chuyển
-- ĐÁNH: tấn công thường
-- ✦ KI: kỹ năng tiêu hao KI
-- LƯU GAME: lưu thủ công; game cũng tự lưu định kỳ.
+- ◀ / ▶ hoặc phím mũi tên: di chuyển.
+- ĐÁNH hoặc phím Space: tấn công thường.
+- ✦ KI hoặc phím K: kỹ năng tiêu hao 15 KI.
+- LƯU GAME: lưu thủ công; tự lưu định kỳ.
 
-## Tài nguyên đã tích hợp
-- assets/characters/rival.webp: sprite nhân vật trích từ bộ Hunr2025, đã nén WebP khoảng 4 KB.
-- Service Worker hoiuc-h5-v2 cache sprite này để dùng offline.
+## Đã tích hợp
+- `assets/characters/rival.webp`: một sprite đối thủ được trích từ bộ Hunr2025.
+- Đối thủ di chuyển áp sát và phản công; có hồi sinh, KI tự hồi, EXP, lên cấp, vàng và phần thưởng.
+- Năm khu vực chọn được; tiến trình được lưu trong localStorage.
+- Service Worker cache phiên bản `hoiuc-h5-v3` để cập nhật tài nguyên offline.
 
-## Giới hạn hiện tại
-Đây vẫn là bản H5 tái triển khai, chưa phải bản chuyển đổi hoàn chỉnh game Unity PC. Mới tích hợp một sprite nhân vật vào cảnh chiến đấu; nhân vật người chơi, bản đồ, quái khác, hoạt ảnh, âm thanh, nhiệm vụ và hệ thống chiến đấu nâng cao vẫn cần tiếp tục dựng và tích hợp. Save chỉ nằm trên trình duyệt/thiết bị hiện tại, chưa đọc được save.mv.db hoặc server.jar.
+## Giới hạn cần nói rõ
+Đây là bản H5 tái triển khai, không phải bản Unity PC chuyển đổi nguyên trạng. Hiện mới có một sprite đối thủ đã tích hợp; nhân vật chính và cảnh nền vẫn là hình dựng tạm. Chưa có đầy đủ bộ nhân vật, bản đồ, quái, hoạt ảnh, âm thanh và nhiệm vụ gốc. Save chỉ nằm trên trình duyệt/thiết bị hiện tại, chưa đọc được `save.mv.db` hoặc `server.jar`.
 
-## Công cụ tài nguyên Unity
-Công cụ trích xuất Texture2D, Sprite, AudioClip và TextAsset nằm trong tools/UNITY-ASSET-PIPELINE.md.
+## Công cụ trích xuất
+Công cụ UnityPy và hướng dẫn nằm trong `tools/UNITY-ASSET-PIPELINE.md`. Cần có file Unity gốc để chạy trích xuất hàng loạt; ZIP H5 không chứa dữ liệu Unity PC.
