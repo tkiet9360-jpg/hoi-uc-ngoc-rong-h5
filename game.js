@@ -4,6 +4,7 @@ const maps=['Làng Aru','Đồi hoa cỏ','Rừng nấm','Đảo Kamê','Núi kh
 const mapColors=[['#5a9cc1','#6d9b54'],['#79b7d4','#75a95c'],['#6d8eaa','#477c4e'],['#d5a66c','#b3a05b'],['#a65e45','#8b563d']];
 const rival=new Image();rival.src='assets/characters/rival.webp';
 const sprites=new Image();sprites.src='assets/hunr/hunr-sprites.webp';
+const heroFull=new Image();heroFull.src='assets/hunr/hero-full.webp';
 const defaults={level:1,hp:100,maxHp:100,ki:80,maxKi:80,exp:0,gold:0,power:1000,damage:12,quest:0,map:0,pos:230,enemy:680,ehp:50,alive:true,beans:3};
 let s={...defaults};try{s={...s,...JSON.parse(localStorage.getItem('hoiuc-save')||'{}')}}catch{}
 s.map=Math.max(0,Math.min(maps.length-1,Number(s.map)||0));
@@ -28,11 +29,18 @@ function rect(a,b,w,h,col){ctx.fillStyle=col;ctx.fillRect(a,b,w,h)}
 function fighter(px,hero,t){
  ctx.save();ctx.translate(px,370);const dodging=hero&&now()<dodgeUntil,bob=Math.sin(t/170+(hero?0:1))*2;
  ctx.translate(0,bob);ctx.fillStyle='#263b2c88';ctx.beginPath();ctx.ellipse(0,2,32,8,0,0,7);ctx.fill();
- const leg=Math.sin(t/100)*4,attacking=hero&&now()<attackUntil;
- rect(-17,-52+leg,13,45,'#26364e');rect(5,-52-leg,13,45,'#26364e');rect(-22,-10+leg,21,9,'#eee1c6');rect(3,-10-leg,23,9,'#eee1c6');
- rect(-23,-108,46,57,hero?'#df873c':'#69a94f');
- if(sprites.complete&&sprites.naturalWidth){if(hero)ctx.drawImage(sprites,2,70,48,40,-29,-160,58,48);else ctx.drawImage(sprites,54,68,58,50,-29,-160,58,50)}else{rect(-17,-146,34,38,'#f2c59b');rect(-22,-151,44,12,hero?'#1b2438':'#42683a');rect(-8,-130,5,4,'#18202b');rect(7,-130,5,4,'#18202b')}
- if(hero){ctx.fillStyle='#f8d36b';ctx.font='bold 18px sans-serif';ctx.fillText('★',-6,-178);if(attacking){ctx.strokeStyle='#ffe39a';ctx.lineWidth=7;ctx.beginPath();ctx.arc(32,-95,35,-.9,.8);ctx.stroke()}}
+ const attacking=hero&&now()<attackUntil;
+ if(hero&&heroFull.complete&&heroFull.naturalWidth){
+  ctx.imageSmoothingEnabled=false;ctx.drawImage(heroFull,-36,-132,72,128);
+  if(attacking){ctx.strokeStyle='#ffe39a';ctx.lineWidth=6;ctx.beginPath();ctx.arc(30,-78,34,-.9,.8);ctx.stroke()}
+ }else{
+  const leg=Math.sin(t/100)*4;
+  rect(-17,-52+leg,13,45,hero?'#26364e':'#30402d');rect(5,-52-leg,13,45,hero?'#26364e':'#30402d');
+  rect(-22,-10+leg,21,9,'#eee1c6');rect(3,-10-leg,23,9,'#eee1c6');
+  rect(-23,-108,46,57,hero?'#df873c':'#69a94f');rect(-17,-146,34,38,'#f2c59b');
+  if(sprites.complete&&sprites.naturalWidth){if(hero)ctx.drawImage(sprites,2,70,48,40,-29,-160,58,48);else ctx.drawImage(sprites,54,68,58,50,-29,-160,58,50)}
+  else{rect(-22,-151,44,12,hero?'#1b2438':'#42683a');rect(-8,-130,5,4,'#18202b');rect(7,-130,5,4,'#18202b')}
+ }
  if(dodging){ctx.globalAlpha=.35;ctx.fillStyle='#7cecff';ctx.beginPath();ctx.ellipse(0,-85,38,70,0,0,Math.PI*2);ctx.fill()}
  ctx.restore();
 }
