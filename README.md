@@ -18,7 +18,8 @@ Bản H5 viết lại bằng HTML/CSS/JavaScript, lưu tiến trình trên thi�
 - `assets/characters/rival.webp`: một sprite đối thủ được trích từ bộ Hunr2025.
 - Đối thủ di chuyển áp sát và phản công; có hồi sinh, KI tự hồi, EXP, lên cấp, vàng và phần thưởng.
 - Năm khu vực chọn được; tiến trình được lưu trong localStorage.
-- Service Worker cache phiên bản `hoiuc-h5-v3` để cập nhật tài nguyên offline.
+- Túi đồ có thể dùng đậu thần để hồi 45% HP và 35% KI; nhiệm vụ hạ 3 đối thủ có theo dõi tiến độ.
+- Service Worker cache phiên bản `hoiuc-h5-v4` để cập nhật tài nguyên offline.
 
 ## Giới hạn cần nói rõ
 Đây là bản H5 tái triển khai, không phải bản Unity PC chuyển đổi nguyên trạng. Hiện mới có một sprite đối thủ đã tích hợp; nhân vật chính và cảnh nền vẫn là hình dựng tạm. Chưa có đầy đủ bộ nhân vật, bản đồ, quái, hoạt ảnh, âm thanh và nhiệm vụ gốc. Save chỉ nằm trên trình duyệt/thiết bị hiện tại, chưa đọc được `save.mv.db` hoặc `server.jar`.
